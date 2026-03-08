@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORGE – Smart Workout Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">FORGE</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#generator" class="nav-link">Workout Generator</a></li>
+                <li><a href="#progress" class="nav-link">Progress Tracker</a></li>
+            </ul>
+            <div class="nav-pulse"></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span> AI-POWERED FITNESS
+            </div>
+            <h1 class="hero-title">SMART<br /><span class="accent">WORKOUT</span><br />GENERATOR</h1>
+            <p class="hero-sub">Personalized daily routines built around your muscle group, experience, and schedule. No
+                fluff. Just results.</p>
+            <a href="#generator" class="hero-cta">
+                <span>Generate My Workout</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Exercises</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Muscle Groups</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Skill Levels</span></div>
+        </div>
+    </section>
+
+    <!-- GENERATOR SECTION -->
+    <section class="section" id="generator">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">CUSTOMIZE</div>
+                <h2 class="section-title">Build Your Session</h2>
+                <p class="section-desc">Select your preferences and we'll generate a tailored workout plan.</p>
+            </div>
+
+            <div class="config-card">
+                <div class="config-grid">
+                    <div class="config-group">
+                        <label class="config-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            Muscle Group
+                        </label>
+                        <div class="select-wrap">
+                            <select id="muscleGroup" class="config-select">
+                                <option value="">Choose muscle group</option>
+                                <option value="chest">Chest</option>
+                                <option value="back">Back</option>
+                                <option value="shoulders">Shoulders</option>
+                                <option value="arms">Arms</option>
+                                <option value="legs">Legs</option>
+                                <option value="abs">Abs</option>
+                                <option value="fullbody">Full Body</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            Experience Level
+                        </label>
+                        <div class="select-wrap">
+                            <select id="expLevel" class="config-select">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            Duration
+                        </label>
+                        <div class="select-wrap">
+                            <select id="duration" class="config-select">
+                                <option value="20">20 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="45" selected>45 minutes</option>
+                                <option value="60">60 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">
+                    <span class="btn-text">Generate Workout</span>
+                    <div class="btn-loader" id="btnLoader">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <!-- WORKOUT OUTPUT -->
+            <div class="workout-output" id="workoutOutput" style="display:none;">
+
+                <div class="workout-header">
+                    <div class="workout-title-row">
+                        <h3 class="workout-title" id="workoutTitle">Your Workout</h3>
+                        <button class="reset-btn" id="resetBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="1 4 1 10 7 10" />
+                                <path d="M3.51 15a9 9 0 1 0 .49-4.95" />
+                            </svg>
+                            Reset
+                        </button>
+                    </div>
+                    <div class="workout-meta" id="workoutMeta"></div>
+                </div>
+
+                <!-- WARMUP -->
+                <div class="phase-block">
+                    <div class="phase-label warmup-label">
+                        <span class="phase-icon">🔥</span> Warm-Up
+                    </div>
+                    <div class="phase-exercises" id="warmupExercises"></div>
+                </div>
+
+                <!-- MAIN WORKOUT -->
+                <div class="phase-block">
+                    <div class="phase-label main-label">
+                        <span class="phase-icon">⚡</span> Main Workout
+                    </div>
+                    <div class="phase-exercises" id="mainExercises"></div>
+                </div>
+
+                <!-- COOLDOWN -->
+                <div class="phase-block">
+                    <div class="phase-label cooldown-label">
+                        <span class="phase-icon">❄️</span> Cool-Down
+                    </div>
+                    <div class="phase-exercises" id="cooldownExercises"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section class="section" id="progress">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">TRACK</div>
+                <h2 class="section-title">Progress Tracker</h2>
+                <p class="section-desc">Monitor your completion and stay on pace.</p>
+            </div>
+
+            <div class="progress-grid">
+
+                <!-- CIRCULAR PROGRESS -->
+                <div class="progress-card ring-card">
+                    <div class="ring-wrap">
+                        <svg class="progress-ring" width="200" height="200" viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00ff88" />
+                                    <stop offset="100%" style="stop-color:#00ccff" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <circle class="ring-bg" cx="100" cy="100" r="80" />
+                            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="80" stroke-dasharray="502.65"
+                                stroke-dashoffset="502.65" filter="url(#glow)" />
+                        </svg>
+                        <div class="ring-center">
+                            <div class="ring-pct" id="ringPct">0%</div>
+                            <div class="ring-sublabel">Complete</div>
+                        </div>
+                    </div>
+                    <div class="motivate-msg" id="motivateMsg">Generate a workout to begin</div>
+                </div>
+
+                <!-- COUNTER CARD -->
+                <div class="progress-card counter-card">
+                    <div class="counter-label">Completed Exercises</div>
+                    <div class="counter-display">
+                        <span class="counter-done" id="counterDone">0</span>
+                        <span class="counter-sep">/</span>
+                        <span class="counter-total" id="counterTotal">0</span>
+                    </div>
+                    <div class="counter-bar-wrap">
+                        <div class="counter-bar" id="counterBar" style="width:0%"></div>
+                    </div>
+                    <div class="counter-desc">Mark exercises above to track progress</div>
+
+                    <div class="exercise-breakdown" id="exerciseBreakdown">
+                        <div class="breakdown-item">
+                            <span>Warmup</span>
+                            <span id="warmupCount">0/0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Main</span>
+                            <span id="mainCount">0/0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Cooldown</span>
+                            <span id="cooldownCount">0/0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIMER CARD -->
+                <div class="progress-card timer-card">
+                    <div class="timer-label">Workout Timer</div>
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn start-btn" id="startBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            Start
+                        </button>
+                        <button class="timer-btn pause-btn" id="pauseBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="4" width="4" height="16" />
+                                <rect x="14" y="4" width="4" height="16" />
+                            </svg>
+                            Pause
+                        </button>
+                        <button class="timer-btn reset-timer-btn" id="resetTimerBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="1 4 1 10 7 10" />
+                                <path d="M3.51 15a9 9 0 1 0 .49-4.95" />
+                            </svg>
+                            Reset
+                        </button>
+                    </div>
+                    <div class="timer-note">Timer starts when you click Start</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">FORGE</div>
+            <div class="footer-tag">Crafted for those who grind.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
